@@ -38,9 +38,12 @@ export function createItemsPage(): string {
             Предметы
           </div>
 
-          ${itemGroups
-            .map(createOptionsGroup)
-            .join('')}
+          ${itemGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'items'
+  })
+).join('')}
 
         </div>
 
@@ -98,17 +101,26 @@ export function createItemsPage(): string {
 
           </div>
 
-          ${rarityGroups
-            .map(createOptionsGroup)
-            .join('')}
+          ${rarityGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'properties'
+  })
+).join('')}
 
-          ${attributeGroups
-            .map(createOptionsGroup)
-            .join('')}
+          ${attributeGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'properties'
+  })
+).join('')}
 
-          ${propertyGroups
-            .map(createOptionsGroup)
-            .join('')}
+          ${propertyGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'properties'
+  })
+).join('')}
 
         </div>
 
@@ -118,8 +130,12 @@ export function createItemsPage(): string {
             Префиксы
           </div>
 
-          ${prefixGroups
-            .map(createOptionsGroup)
+          ${prefixGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'prefixes'
+  })
+)
             .join('')}
 
         </div>
@@ -130,8 +146,12 @@ export function createItemsPage(): string {
             Суффиксы
           </div>
 
-          ${suffixGroups
-            .map(createOptionsGroup)
+          ${suffixGroups.map(group =>
+  createOptionsGroup({
+    group,
+    category: 'suffixes'
+  })
+)
             .join('')}
 
         </div>

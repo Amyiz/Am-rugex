@@ -1,6 +1,14 @@
 import type { ItemsGroup } from '../types/items'
 
-export function createOptionsGroup(group: ItemsGroup): string {
+interface GroupProps {
+  group: ItemsGroup
+  category: 'items' | 'properties' | 'prefixes' | 'suffixes'
+}
+
+export function createOptionsGroup({
+  group,
+  category
+}: GroupProps): string {
   return `
     <div class="options-group">
 
@@ -15,7 +23,7 @@ export function createOptionsGroup(group: ItemsGroup): string {
 
                 <input
                   type="checkbox"
-                  data-option-id="${option.id}"
+                  data-category="${category}"
                   data-option-label="${option.label}"
                 />
 

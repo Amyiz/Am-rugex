@@ -1,3 +1,9 @@
 export const state = {
-  selectedOptions: new Set<string>()
+  items: new Set<string>(),
+
+  properties: new Set<string>(),
+
+  prefixes: new Set<string>(),
+
+  suffixes: new Set<string>()
 }

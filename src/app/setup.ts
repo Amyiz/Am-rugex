@@ -1,33 +1,57 @@
 import { state } from './state'
+
 import { buildRegex } from '../regex/buildRegex'
 
+type Category =
+  | 'items'
+  | 'properties'
+  | 'prefixes'
+  | 'suffixes'
+
 export function setupApp(): void {
-  const checkboxes = document.querySelectorAll<HTMLInputElement>(
-    'input[type="checkbox"]'
-  )
+  const checkboxes =
+    document.querySelectorAll<HTMLInputElement>(
+      'input[type="checkbox"]'
+    )
 
-  const output = document.querySelector<HTMLTextAreaElement>(
-    '#regex-output'
-  )
+  const output =
+    document.querySelector<HTMLTextAreaElement>(
+      '#regex-output'
+    )
 
-  const length = document.querySelector<HTMLElement>(
-    '#regex-length'
-  )
+  const length =
+    document.querySelector<HTMLElement>(
+      '#regex-length'
+    )
 
   checkboxes.forEach(checkbox => {
     checkbox.addEventListener('change', () => {
+
       const label =
         checkbox.dataset.optionLabel || ''
 
-      if (checkbox.checked) {
-        state.selectedOptions.add(label)
-      } else {
-        state.selectedOptions.delete(label)
+      const category =
+        checkbox.dataset.category as Category
+
+      if (!category) {
+        return
       }
 
-      const regex = buildRegex(
-        Array.from(state.selectedOptions)
-      )
+      if (checkbox.checked) {
+        state[category].add(label)
+      } else {
+        state[category].delete(label)
+      }
+
+      const regex = buildRegex({
+        items: Array.from(state.items),
+
+        properties: Array.from(state.properties),
+
+        prefixes: Array.from(state.prefixes),
+
+        suffixes: Array.from(state.suffixes)
+      })
 
       if (output) {
         output.value = regex
@@ -35,13 +59,12 @@ export function setupApp(): void {
 
       if (length) {
         length.textContent =
-          `Длина: ${regex.length} / 250`
+          `${regex.length} / 250`
 
-        if (regex.length > 250) {
-          length.style.color = '#ff5f5f'
-        } else {
-          length.style.color = '#888'
-        }
+        length.style.color =
+          regex.length > 250
+            ? '#ff5f5f'
+            : '#888'
       }
     })
   })
